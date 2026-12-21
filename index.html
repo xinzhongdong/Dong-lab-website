@@ -191,13 +191,10 @@
 
   /* ---------- About / Research ---------- */
   .about{background:var(--parchment);}
-  .about .wrap{max-width:1240px}
-  .research-intro{display:grid;grid-template-columns: 1fr 1.1fr;gap:5%;align-items:center;margin-bottom:2.5rem}
-  .research-intro h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0;text-wrap:balance}
-  .research-intro p{margin:0;color:#3B372F;font-size:1.04rem}
-  @media(max-width:880px){
-    .research-intro{grid-template-columns:1fr;gap:1rem;margin-bottom:1.8rem}
-  }
+  .research-intro{margin:0 0 2rem;text-align:left}
+  .research-intro h2{font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
+  .about{scroll-margin-top:4rem}
+  .research-intro .eyebrow{display:block;margin-bottom:12px}
   .pillars{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -518,9 +515,8 @@ nav{padding-inline:max(var(--edge),calc((100% - var(--page))/2))}
 .hero,section,footer{padding-inline:var(--edge)}
 section{padding-block:var(--space)}
 .hero{padding-bottom:var(--space)}
-.hero-grid,.research-intro,.pillars.five,.grid-people,.alumnus,footer .wrap,.pi-card,.pub-year-group{gap:var(--gap)}
-.hero-grid,.research-intro{grid-template-columns:var(--halves)}
-.research-intro{align-items:start}
+.hero-grid,.pillars.five,.grid-people,.alumnus,footer .wrap,.pi-card,.pub-year-group{gap:var(--gap)}
+.hero-grid{grid-template-columns:var(--halves)}
 .research-intro,.people .header-row,.publications .header-row,.alumni>.wrap>p.intro{margin-bottom:32px}
 .pillars.five,.alumnus,footer .wrap{grid-template-columns:var(--thirds)}
 .pillars.five{background:none;border:0}
@@ -537,7 +533,7 @@ footer .wrap.fine{display:flex;gap:12px;margin-top:40px}
 @media(max-width:960px){
  :root{--gap:20px;--pad:20px;--space:64px}
  .grid-people,.pillars.five{grid-template-columns:var(--halves)}
- .hero-grid,.research-intro,.alumnus,footer .wrap{grid-template-columns:1fr}
+ .hero-grid,.alumnus,footer .wrap{grid-template-columns:1fr}
  .hero-media{order:-1;max-width:480px;margin:0 auto}
  .alumnus{gap:6px}
  .pub-year-group{grid-template-columns:72px minmax(0,1fr)}
@@ -600,12 +596,11 @@ footer .wrap.fine{display:flex;gap:12px;margin-top:40px}
 
 <section class="about" id="about">
   <div class="wrap">
-    <span class="eyebrow">Research Focus</span>
-    <div class="research-intro">
-    <h2>Decoding the molecular basis of itch, pain, and neuroimmune signaling.</h2>
-    <p>The lab takes a multidisciplinary approach to the primary sensory neurons that initiate pain and itch, and to the mast cells and neutrophils that interact with them. Work spans receptor discovery, in vivo imaging, and translation into new therapeutics, including as a scientific founder of two biotechnology companies.</p>
+    <header class="research-intro">
+      <span class="eyebrow">Research Focus</span>
+      <h2>Decoding the molecular basis of itch, pain, and neuroimmune signaling</h2>
+    </header>
 
-    </div>
     <div class="pillars five">
       <div class="pillar">
         <span class="tag">01 · Receptors</span>
