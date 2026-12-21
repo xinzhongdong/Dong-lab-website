@@ -8,9 +8,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" sizes="400x400" href="drg-icon.png">
 <title>Dong Lab | Johns Hopkins University School of Medicine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com/">
-<link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
-<link href="./Dong Lab %E2%80%94 Johns Hopkins University School of Medicine_files/css2" rel="stylesheet">
+
+
+
 <style>
   :root{
     --ink:#171512;
@@ -191,16 +191,12 @@
 
   /* ---------- About / Research ---------- */
   .about{background:var(--parchment);}
-  .about h2{
-    font-size:clamp(1.8rem, 3vw, 2.3rem);
-    max-width:20ch;
-    margin-bottom:1.4rem;
-  }
-  .about > .wrap > p{
-    max-width:64ch;
-    color:#3B372F;
-    font-size:1.04rem;
-    margin-bottom:3.4rem;
+  .about .wrap{max-width:1240px}
+  .research-intro{display:grid;grid-template-columns: 1fr 1.1fr;gap:5%;align-items:center;margin-bottom:2.5rem}
+  .research-intro h2{font-size:clamp(1.8rem,3vw,2.5rem);margin:0;text-wrap:balance}
+  .research-intro p{margin:0;color:#3B372F;font-size:1.04rem}
+  @media(max-width:880px){
+    .research-intro{grid-template-columns:1fr;gap:1rem;margin-bottom:1.8rem}
   }
   .pillars{
     display:grid;
@@ -209,7 +205,9 @@
     background:var(--line);
     border:1px solid var(--line);
   }
-  .pillars.five{grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));}
+  .pillars.five{grid-template-columns:repeat(3,minmax(0,1fr));}
+  @media(max-width:960px){.pillars.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:640px){.pillars.five{grid-template-columns:1fr}.about .pillar{padding:1.5rem}}
   .pillar{
     background:var(--paper);
     padding:2.2rem 2rem;
@@ -512,8 +510,49 @@
     html{scroll-behavior:auto;}
     .member-card{transition:none;}
   }
-</style>
-</head>
+</style><style>/* Common page grid: 12 tracks, grouped in halves, thirds and quarters */
+:root{--page:1200px;--edge:clamp(20px,4vw,64px);--gap:24px;--pad:24px;--space:80px;
+ --halves:repeat(2,minmax(0,1fr));--thirds:repeat(3,minmax(0,1fr))}
+.wrap,.about .wrap{max-width:var(--page)}
+nav{padding-inline:max(var(--edge),calc((100% - var(--page))/2))}
+.hero,section,footer{padding-inline:var(--edge)}
+section{padding-block:var(--space)}
+.hero{padding-bottom:var(--space)}
+.hero-grid,.research-intro,.pillars.five,.grid-people,.alumnus,footer .wrap,.pi-card,.pub-year-group{gap:var(--gap)}
+.hero-grid,.research-intro{grid-template-columns:var(--halves)}
+.research-intro{align-items:start}
+.research-intro,.people .header-row,.publications .header-row,.alumni>.wrap>p.intro{margin-bottom:32px}
+.pillars.five,.alumnus,footer .wrap{grid-template-columns:var(--thirds)}
+.pillars.five{background:none;border:0}
+.pillar,.pi-card,.member-card{padding:var(--pad);border:1px solid var(--line)}
+.pillar .tag,.pillar h3{margin:0}
+.pillar{display:grid;grid-template-rows:auto auto 1fr;gap:12px}
+@supports (grid-template-rows:subgrid){
+ .pillar{grid-row:span 3;grid-template-rows:subgrid}
+}
+.grid-people{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pub-year-group{grid-template-columns:calc((100% + var(--gap))/12 - var(--gap)) minmax(0,1fr)}
+footer .wrap.fine{display:flex;gap:12px;margin-top:40px}
+.pillar,.member-card,.foot-col,.alumnus>*,.pub-entry{min-width:0;overflow-wrap:anywhere}
+@media(max-width:960px){
+ :root{--gap:20px;--pad:20px;--space:64px}
+ .grid-people,.pillars.five{grid-template-columns:var(--halves)}
+ .hero-grid,.research-intro,.alumnus,footer .wrap{grid-template-columns:1fr}
+ .hero-media{order:-1;max-width:480px;margin:0 auto}
+ .alumnus{gap:6px}
+ .pub-year-group{grid-template-columns:72px minmax(0,1fr)}
+}
+@media(max-width:680px){
+ :root{--gap:16px;--space:48px}
+ nav{flex-direction:column;align-items:start;gap:8px;padding-block:12px}
+ nav .links{width:100%;gap:4px;justify-content:space-between;flex-wrap:wrap;font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
+ html{scroll-padding-top:88px}
+ .hero{padding-top:112px}
+ .pillars.five,.grid-people,.pub-year-group{grid-template-columns:1fr}
+ .pub-year-group{gap:8px}
+ .research-intro,.people .header-row,.publications .header-row{margin-bottom:24px}
+}
+</style></head>
 <body>
 
 <nav>
@@ -562,9 +601,11 @@
 <section class="about" id="about">
   <div class="wrap">
     <span class="eyebrow">Research Focus</span>
+    <div class="research-intro">
     <h2>Decoding the molecular basis of itch, pain, and neuroimmune signaling.</h2>
     <p>The lab takes a multidisciplinary approach to the primary sensory neurons that initiate pain and itch, and to the mast cells and neutrophils that interact with them. Work spans receptor discovery, in vivo imaging, and translation into new therapeutics, including as a scientific founder of two biotechnology companies.</p>
 
+    </div>
     <div class="pillars five">
       <div class="pillar">
         <span class="tag">01 · Receptors</span>
