@@ -192,9 +192,9 @@
   /* ---------- About / Research ---------- */
   .about{background:var(--parchment);}
   .research-intro{margin:0 0 2rem;text-align:left}
-  .research-intro h2{font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.15;margin:0;text-wrap:balance}
-  .about{scroll-margin-top:4rem}
-  .research-intro .eyebrow{display:block;margin-bottom:12px}
+
+
+
   .pillars{
     display:grid;
     grid-template-columns:repeat(3, 1fr);
@@ -507,46 +507,82 @@
     html{scroll-behavior:auto;}
     .member-card{transition:none;}
   }
-</style><style>/* Common page grid: 12 tracks, grouped in halves, thirds and quarters */
-:root{--page:1200px;--edge:clamp(20px,4vw,64px);--gap:24px;--pad:24px;--space:80px;
- --halves:repeat(2,minmax(0,1fr));--thirds:repeat(3,minmax(0,1fr))}
-.wrap,.about .wrap{max-width:var(--page)}
-nav{padding-inline:max(var(--edge),calc((100% - var(--page))/2))}
-.hero,section,footer{padding-inline:var(--edge)}
-section{padding-block:var(--space)}
-.hero{padding-bottom:var(--space)}
-.hero-grid,.pillars.five,.grid-people,.alumnus,footer .wrap,.pi-card,.pub-year-group{gap:var(--gap)}
-.hero-grid{grid-template-columns:var(--halves)}
-.research-intro,.people .header-row,.publications .header-row,.alumni>.wrap>p.intro{margin-bottom:32px}
-.pillars.five,.alumnus,footer .wrap{grid-template-columns:var(--thirds)}
-.pillars.five{background:none;border:0}
-.pillar,.pi-card,.member-card{padding:var(--pad);border:1px solid var(--line)}
-.pillar .tag,.pillar h3{margin:0}
-.pillar{display:grid;grid-template-rows:auto auto 1fr;gap:12px}
-@supports (grid-template-rows:subgrid){
- .pillar{grid-row:span 3;grid-template-rows:subgrid}
+</style><style>/* Shared layout. Halves, thirds and quarters divide the same 12 tracks. */
+:root{
+  --page:1200px; --edge:clamp(20px,4vw,64px);
+  --gap:24px; --section:80px; --after-heading:32px; --group:40px;
+  --label:12px; --nav-height:64px;
+  --halves:repeat(2,minmax(0,1fr)); --thirds:repeat(3,minmax(0,1fr));
 }
-.grid-people{grid-template-columns:repeat(4,minmax(0,1fr))}
-.pub-year-group{grid-template-columns:calc((100% + var(--gap))/12 - var(--gap)) minmax(0,1fr)}
-footer .wrap.fine{display:flex;gap:12px;margin-top:40px}
+html{scroll-padding-top:var(--nav-height)}
+.wrap{max-width:var(--page);margin-inline:auto}
+nav{height:var(--nav-height);padding:0 max(var(--edge),calc((100% - var(--page))/2))}
+nav .links{gap:var(--gap)}
+.hero,section,footer{padding:var(--section) var(--edge)}
+.hero{padding-top:calc(var(--nav-height) + var(--section))}
+.hero-grid{grid-template-columns:var(--halves);gap:var(--gap)}
+.eyebrow,.research-intro .eyebrow{display:block;line-height:1.5;margin:0 0 var(--label)}
+.hero p,.hero-media .cap{margin:0}
+.hero p.lede{margin-top:24px}
+.hero .pulse-track,.hero .cred{margin-top:var(--group)}
+.hero .pulse-cap,.hero-media .cap{margin-top:var(--label)}
+/* One rhythm for every section heading, with or without a label or intro. */
+section .wrap h2{
+  font-size:clamp(1.8rem,3vw,2.3rem);line-height:1.2;letter-spacing:-.01em;
+  margin:0;max-width:none;text-wrap:balance
+}
+.research-intro,.people .header-row,.publications .header-row,
+.alumni>.wrap>p.intro{margin:0 0 var(--after-heading)}
+.alumni>.wrap>p.intro{margin-top:var(--label)}
+.people-subhead,.alumni-group-title{display:block;line-height:1.5;margin:var(--group) 0 16px}
+.people .people-subhead:first-of-type{margin-top:var(--group)}
+.intro+.alumni-group-title{margin-top:0}
+/* Research and people */
+.pillars.five,.alumnus,footer .wrap{grid-template-columns:var(--thirds);gap:var(--gap)}
+.pillars.five{background:none;border:0}
+.pillar,.pi-card,.member-card{padding:var(--gap);border:1px solid var(--line)}
+.pillar .tag,.pillar h3,.member-card .avatar,.member-card h4,.member-card .role{margin:0}
+.pillar,.member-card{display:grid;grid-template-rows:auto auto 1fr;gap:12px;align-items:start}
+.member-card{gap:8px}
+.member-card h4{line-height:1.3}
+.member-card:hover{transform:none}
+@supports (grid-template-rows:subgrid){
+  .pillar,.member-card{grid-row:span 3;grid-template-rows:subgrid}
+}
+.pi-card{grid-template-columns:100px minmax(0,1fr);gap:var(--gap);margin:0}
+.pi-card h3,footer h3{line-height:1.25}
+.pi-card .role{margin:8px 0 12px}
+.grid-people{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gap)}
 .pillar,.member-card,.foot-col,.alumnus>*,.pub-entry{min-width:0;overflow-wrap:anywhere}
+/* Alumni, publications and contact */
+.alumnus{padding:var(--gap) 0}
+.pub-year-group{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);padding:var(--gap) 0}
+.pub-list{grid-column:2/-1}
+.pub-year{top:calc(var(--nav-height) + 16px);line-height:1.15}
+.header-row+.pub-year-group{border-top:1px solid var(--line)}
+.pub-entry{margin-bottom:16px;padding-bottom:16px}
+footer{padding-bottom:var(--group)}
+.foot-col .label,footer h3{margin-bottom:var(--label)}
+footer p,footer address{margin:0 0 4px}
+footer .wrap.fine{display:flex;gap:12px;margin-top:var(--group);padding-top:var(--gap)}
 @media(max-width:960px){
- :root{--gap:20px;--pad:20px;--space:64px}
- .grid-people,.pillars.five{grid-template-columns:var(--halves)}
- .hero-grid,.alumnus,footer .wrap{grid-template-columns:1fr}
- .hero-media{order:-1;max-width:480px;margin:0 auto}
- .alumnus{gap:6px}
- .pub-year-group{grid-template-columns:72px minmax(0,1fr)}
+  :root{--gap:20px;--section:64px;--group:32px}
+  .grid-people,.pillars.five{grid-template-columns:var(--halves)}
+  .hero-grid,.alumnus,footer .wrap{grid-template-columns:1fr}
+  .hero-media{order:-1;max-width:480px;margin:0 auto}
+  .alumnus{gap:8px}
+  .alumnus .note{text-align:left}
+  .pub-year{grid-column:span 2}
+  .pub-list{grid-column:3/-1}
 }
 @media(max-width:680px){
- :root{--gap:16px;--space:48px}
- nav{flex-direction:column;align-items:start;gap:8px;padding-block:12px}
- nav .links{width:100%;gap:4px;justify-content:space-between;flex-wrap:wrap;font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
- html{scroll-padding-top:88px}
- .hero{padding-top:112px}
- .pillars.five,.grid-people,.pub-year-group{grid-template-columns:1fr}
- .pub-year-group{gap:8px}
- .research-intro,.people .header-row,.publications .header-row{margin-bottom:24px}
+  :root{--gap:16px;--section:48px;--after-heading:24px;--nav-height:88px}
+  nav{flex-direction:column;justify-content:center;align-items:start;gap:8px}
+  nav .links{width:100%;gap:4px;justify-content:space-between;flex-wrap:wrap;font-size:clamp(9px,2.7vw,12px);letter-spacing:0}
+  .pillars.five,.grid-people,.pi-card,.pub-year-group{grid-template-columns:1fr}
+  .pub-year-group{gap:8px}
+  .pub-year,.pub-list{grid-column:auto;position:static}
+  footer .wrap{gap:var(--after-heading)}
 }
 </style></head>
 <body>
